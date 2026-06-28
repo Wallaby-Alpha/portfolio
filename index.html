@@ -1,0 +1,161 @@
+import { Mail } from "lucide-react";
+
+/**
+ * Peter Hoffman Kimball Portfolio
+ * Design: Cinematic Minimalism
+ * - Clean, gallery-like aesthetic
+ * - Generous whitespace and refined typography
+ * - Films as the primary visual content
+ * - Subtle accent color (deep slate blue) for highlights
+ */
+
+const films = [
+  {
+    id: 1,
+    videoId: "666647428",
+    title: "Film 1",
+  },
+  {
+    id: 2,
+    videoId: "584598240",
+    title: "Film 2",
+  },
+  {
+    id: 3,
+    videoId: "788009777",
+    title: "Film 3",
+  },
+  {
+    id: 4,
+    videoId: "651385515",
+    title: "Film 4",
+  },
+  {
+    id: 5,
+    videoId: "464575338",
+    title: "Film 5",
+  },
+];
+
+export default function Home() {
+  return (
+    <div className="min-h-screen bg-background text-foreground">
+      {/* Header */}
+      <header className="border-b border-secondary">
+        <div className="container py-6">
+          <div className="text-sm font-medium text-accent">
+            Peter Hoffman Kimball
+          </div>
+        </div>
+      </header>
+
+      <main>
+        {/* Hero Section */}
+        <section className="py-20 md:py-32">
+          <div className="container">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+              {/* Left: Biography Text */}
+              <div className="animate-fade-in-up">
+                <h1 className="mb-8 leading-tight">
+                  Award-Winning Filmmaker
+                </h1>
+                <p className="text-lg leading-relaxed mb-6 text-foreground/90">
+                  Peter Hoffman Kimball is an award-winning screenwriter and
+                  filmmaker, working in both documentary and fiction film. He is
+                  the director of two films which qualified for the Academy
+                  Awards and has won awards at festivals around the world,
+                  including Grand Jury Prize at Slamdance, Best Documentary
+                  Short at DC Independent Film Festival, and the DEIA Award at
+                  the Thomas Edison Film Festival, among many others.
+                </p>
+                <p className="text-lg leading-relaxed text-foreground/90">
+                  His films have played at the National Gallery of Art in
+                  Washington, DC, the Virginia Museum of Fine Arts, and in over
+                  25 countries at major film festivals including Vancouver,
+                  Cucalorus, Cleveland, Calgary, Interfilm Berlin, LA Shorts,
+                  and DC Shorts. His films are also shown in schools in several
+                  countries, including Canada, Czechia, and the United States.
+                </p>
+              </div>
+
+              {/* Right: Headshot */}
+              <div className="animate-fade-in-up" style={{ animationDelay: "0.1s" }}>
+                <div className="relative overflow-hidden rounded-sm shadow-xl">
+                  <img
+                    src="/manus-storage/kimball-headshot_636e066b.png"
+                    alt="Peter Hoffman Kimball"
+                    className="w-full h-auto object-cover"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Divider */}
+        <div className="accent-line" />
+
+        {/* Filmography Section */}
+        <section className="py-20 md:py-32">
+          <div className="container">
+            <h2 className="mb-16 text-center">Filmography</h2>
+
+            {/* Film Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+              {films.map((film, index) => (
+                <div
+                  key={film.id}
+                  className="film-card animate-fade-in-up"
+                  style={{ animationDelay: `${index * 0.1}s` }}
+                >
+                  <div className="relative w-full bg-secondary rounded-sm overflow-hidden">
+                    <div className="aspect-video">
+                      <iframe
+                        src={`https://player.vimeo.com/video/${film.videoId}`}
+                        className="w-full h-full"
+                        frameBorder="0"
+                        allow="autoplay; fullscreen; picture-in-picture"
+                        allowFullScreen
+                        title={film.title}
+                      />
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Divider */}
+        <div className="accent-line" />
+
+        {/* Contact Section */}
+        <section className="py-20 md:py-32">
+          <div className="container">
+            <div className="max-w-2xl mx-auto text-center">
+              <h2 className="mb-8">Get in Touch</h2>
+              <p className="text-lg leading-relaxed mb-8 text-foreground/90">
+                Peter is a frequent guest speaker for public events, panels,
+                podcasts, and film screenings.
+              </p>
+              <a
+                href="mailto:info@dontmattermedia.com"
+                className="inline-flex items-center gap-2 px-8 py-3 bg-accent text-accent-foreground rounded-sm font-medium hover:bg-accent/90 transition-colors duration-200"
+              >
+                <Mail size={20} />
+                Booking Inquiries
+              </a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      {/* Footer */}
+      <footer className="border-t border-secondary">
+        <div className="container py-8 text-center text-sm text-foreground/60">
+          <p>© {new Date().getFullYear()} Peter Hoffman Kimball. All rights reserved.</p>
+        </div>
+      </footer>
+    </div>
+  );
+}
